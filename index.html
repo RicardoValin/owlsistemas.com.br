@@ -567,7 +567,7 @@
         <dd>Atendimento remoto para todo o Brasil</dd>
       </dl>
     </div>
-    <form onsubmit="event.preventDefault(); alert('Mensagem enviada. Em breve entraremos em contato.');">
+    <form onsubmit="event.preventDefault(); var n=document.querySelectorAll('form input')[0].value; var e=document.querySelectorAll('form input')[1].value; var m=document.querySelector('form textarea').value; var t=encodeURIComponent('Olá, sou '+n+' ('+e+'). '+m); window.open('https://api.whatsapp.com/send?phone=5511953861838&text='+t,'_blank');">
       <input type="text" placeholder="Seu nome" required>
       <input type="email" placeholder="Seu e-mail" required>
       <textarea placeholder="Conte um pouco sobre o seu projeto"></textarea>
