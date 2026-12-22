@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OWL Sistemas — Arquitetura e Desenvolvimento de Software</title>
+<link rel="icon" type="image/png" href="owl-icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -90,7 +91,17 @@
     transition:color 0.2s ease;
   }
   nav a:hover{ color:var(--owl-orange); }
-  .nav-toggle{ display:none; }
+  .nav-toggle{
+    display:none;
+    background:transparent;
+    border:1px solid var(--line-strong);
+    border-radius:4px;
+    color:var(--text);
+    font-size:1.2rem;
+    line-height:1;
+    width:44px; height:44px;
+    cursor:pointer;
+  }
 
   /* ---------- Hero ---------- */
   .hero{
@@ -117,8 +128,8 @@
   }
 
   .hero img.logo{
-    width:150px;
-    height:150px;
+    width:210px;
+    height:auto;
     object-fit:contain;
     margin-bottom:1.6rem;
     filter: drop-shadow(0 0 40px rgba(255,90,30,0.35));
@@ -331,6 +342,29 @@
     font-size:0.94rem;
   }
 
+  /* ---------- Games ---------- */
+  .game-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+    gap:1rem;
+    margin-top:3rem;
+  }
+  .game-card{
+    display:flex;
+    align-items:center;
+    gap:1.2rem;
+    padding:1.4rem;
+    border:1px solid var(--line);
+    background:var(--bg-panel);
+    border-radius:8px;
+    transition:border-color 0.2s ease, background 0.2s ease;
+  }
+  .game-card:hover{ border-color:var(--owl-orange); background:#141420; }
+  .game-card img{ width:88px; height:88px; border-radius:18px; flex:none; }
+  .game-card h3{ font-family:var(--font-display); font-size:1.12rem; font-weight:600; }
+  .game-card p{ color:var(--text-dim); font-size:0.92rem; }
+  .game-card span{ display:block; margin-top:0.4rem; color:var(--owl-orange); font-size:0.85rem; font-weight:600; }
+
   /* ---------- Process ---------- */
   .process-list{
     margin-top:3rem;
@@ -422,7 +456,18 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width: 860px){
-    nav ul{ display:none; }
+    .nav-toggle{ display:block; }
+    nav ul{
+      display:none;
+      position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; gap:0;
+      background:var(--bg-panel);
+      border-bottom:1px solid var(--line);
+    }
+    nav.open ul{ display:flex; }
+    nav a{ display:block; padding:1rem 6vw; font-size:1rem; }
+    section{ scroll-margin-top:60px; }
+    .game-grid{ grid-template-columns:1fr; }
     .about-grid{ grid-template-columns:1fr; gap:2.4rem; }
     .service-grid{ grid-template-columns:1fr; }
     .process-item{ grid-template-columns:1fr; gap:0.4rem; }
@@ -443,14 +488,16 @@
 
 <header>
   <div class="brand">
-    <img src="owl-logo.jpg" alt="OWL Sistemas">
+    <img src="owl-icone.png" alt="" width="38" height="38">
     <span>OWL <em>SISTEMAS</em></span>
   </div>
-  <nav>
-    <ul>
+  <nav id="menu">
+    <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-links">&#9776;</button>
+    <ul id="menu-links">
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#servicos">Serviços</a></li>
       <li><a href="#processo">Processo</a></li>
+      <li><a href="#jogos">Jogos</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
   </nav>
@@ -458,7 +505,7 @@
 
 <section class="hero" id="topo">
   <div class="hero-eyebrow">arquitetura &amp; engenharia de software</div>
-  <img class="logo" src="owl-logo.jpg" alt="Logo OWL Sistemas">
+  <img class="logo" src="owl-logo.png" alt="Logo OWL Sistemas">
   <h1>Enxergamos o sistema inteiro <span class="accent">antes da primeira linha de código</span>.</h1>
   <p class="lead">A OWL Sistemas projeta e constrói software sob medida, com a mesma disciplina de quem desenha uma planta antes de erguer uma estrutura.</p>
   <div class="cta-row">
@@ -550,6 +597,54 @@
   </div>
 </section>
 
+<section id="jogos">
+  <div class="eyebrow">nossos jogos</div>
+  <h2>Os jogos da coruja Owlie</h2>
+  <p class="section-lead">Jogos infantis para Android, gratuitos e com anúncios, em português, inglês e espanhol.</p>
+  <div class="game-grid">
+    <a class="game-card" href="https://play.google.com/store/apps/details?id=com.owlgames.owliestoybox" target="_blank" rel="noopener">
+      <img src="jogos/owliestoybox.png" alt="" width="88" height="88" loading="lazy">
+      <div>
+        <h3>Owlie's Toy Box</h3>
+        <p>Brinquedos relaxantes</p>
+        <span>Ver no Google Play</span>
+      </div>
+    </a>
+    <a class="game-card" href="https://play.google.com/store/apps/details?id=com.owlgames.owlieskitchen" target="_blank" rel="noopener">
+      <img src="jogos/owlieskitchen.png" alt="" width="88" height="88" loading="lazy">
+      <div>
+        <h3>Owlie's Kitchen</h3>
+        <p>Receitas divertidas</p>
+        <span>Ver no Google Play</span>
+      </div>
+    </a>
+    <a class="game-card" href="https://play.google.com/store/apps/details?id=com.owlgames.owliescoloring" target="_blank" rel="noopener">
+      <img src="jogos/owliescoloring.png" alt="" width="88" height="88" loading="lazy">
+      <div>
+        <h3>Owlie's Coloring</h3>
+        <p>Desenhos para colorir</p>
+        <span>Ver no Google Play</span>
+      </div>
+    </a>
+    <a class="game-card" href="https://play.google.com/store/apps/details?id=com.owlgames.owliesslimelab" target="_blank" rel="noopener">
+      <img src="jogos/owliesslimelab.png" alt="" width="88" height="88" loading="lazy">
+      <div>
+        <h3>Owlie's Slime Lab</h3>
+        <p>Faça o seu slime</p>
+        <span>Ver no Google Play</span>
+      </div>
+    </a>
+    <a class="game-card" href="https://play.google.com/store/apps/details?id=com.owlgames.owliesphone" target="_blank" rel="noopener">
+      <img src="jogos/owliesphone.png" alt="" width="88" height="88" loading="lazy">
+      <div>
+        <h3>Owlie's Phone</h3>
+        <p>Celular de brinquedo</p>
+        <span>Ver no Google Play</span>
+      </div>
+    </a>
+  </div>
+</section>
+
 <section id="contato">
   <div class="eyebrow">vamos conversar</div>
   <h2>Conte um pouco sobre o seu projeto</h2>
@@ -559,19 +654,19 @@
       <dl>
         <dt>E-mail</dt>
         <dd><a href="mailto:contato@owlsistemas.com.br">contato@owlsistemas.com.br</a></dd>
-        <dt>Telefone</dt>
-        <dd>(00) 00000-0000</dd>
+        <dt>WhatsApp</dt>
+        <dd><a href="https://wa.me/5511953861838" target="_blank" rel="noopener">(11) 95386-1838</a></dd>
         <dt>Atendimento</dt>
         <dd>Segunda a sexta, 9h às 18h</dd>
         <dt>Localização</dt>
         <dd>Atendimento remoto para todo o Brasil</dd>
       </dl>
     </div>
-    <form onsubmit="event.preventDefault(); alert('Mensagem enviada. Em breve entraremos em contato.');">
-      <input type="text" placeholder="Seu nome" required>
-      <input type="email" placeholder="Seu e-mail" required>
-      <textarea placeholder="Conte um pouco sobre o seu projeto"></textarea>
-      <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+    <form id="form-contato">
+      <input type="text" name="nome" placeholder="Seu nome" aria-label="Seu nome" autocomplete="name" required>
+      <input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" autocomplete="email" required>
+      <textarea name="mensagem" placeholder="Conte um pouco sobre o seu projeto" aria-label="Mensagem" required></textarea>
+      <button type="submit" class="btn btn-primary">Enviar pelo WhatsApp</button>
     </form>
   </div>
 </section>
@@ -580,6 +675,29 @@
   <span>© 2026 OWL Sistemas. Todos os direitos reservados.</span>
   <span>Arquitetura &amp; Desenvolvimento de Software</span>
 </footer>
+
+<script>
+  // Formulário: abre o WhatsApp com a mensagem pronta
+  document.getElementById('form-contato').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = this.elements;
+    var texto = 'Olá, sou ' + f.nome.value + ' (' + f.email.value + '). ' + f.mensagem.value;
+    window.open('https://wa.me/5511953861838?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+  });
+
+  // Menu do celular
+  var menu = document.getElementById('menu');
+  var botao = menu.querySelector('.nav-toggle');
+  function abrirMenu(aberto) {
+    menu.classList.toggle('open', aberto);
+    botao.setAttribute('aria-expanded', aberto);
+    botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+  }
+  botao.addEventListener('click', function () { abrirMenu(!menu.classList.contains('open')); });
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { abrirMenu(false); });
+  });
+</script>
 
 </body>
 </html>
