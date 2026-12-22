@@ -265,11 +265,8 @@
 
   /* ---------- About ---------- */
   .about-grid{
-    display:grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap:4rem;
     margin-top:3rem;
-    align-items:start;
+    max-width:70ch;
   }
   .about-copy p{
     color:var(--text-dim);
@@ -277,34 +274,6 @@
     font-size:0.98rem;
   }
   .about-copy p strong{ color:var(--text); font-weight:600; }
-
-  .stat-panel{
-    border:1px solid var(--line);
-    background:var(--bg-panel);
-    border-radius:6px;
-    padding:2rem;
-  }
-  .stat-row{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    padding:1.1rem 0;
-    border-bottom:1px solid var(--line);
-  }
-  .stat-row:last-child{ border-bottom:none; }
-  .stat-num{
-    font-family:var(--font-display);
-    font-size:1.9rem;
-    font-weight:700;
-    color:var(--owl-orange);
-  }
-  .stat-label{
-    font-family:var(--font-mono);
-    font-size:0.78rem;
-    color:var(--text-dim);
-    text-align:right;
-    max-width:22ch;
-  }
 
   /* ---------- Services ---------- */
   .service-grid{
@@ -468,7 +437,6 @@
     nav a{ display:block; padding:1rem 6vw; font-size:1rem; }
     section{ scroll-margin-top:60px; }
     .game-grid{ grid-template-columns:1fr; }
-    .about-grid{ grid-template-columns:1fr; gap:2.4rem; }
     .service-grid{ grid-template-columns:1fr; }
     .process-item{ grid-template-columns:1fr; gap:0.4rem; }
     .contact-panel{ grid-template-columns:1fr; padding:2rem; }
@@ -524,20 +492,6 @@
       <p>A <strong>OWL Sistemas</strong> nasceu da ideia de que todo software bem construído começa com uma boa planta. Antes de escrever código, mapeamos como as peças do sistema vão se encaixar, crescer e se manter saudáveis com o tempo.</p>
       <p>Trabalhamos como uma extensão técnica do seu time: entendendo o negócio, desenhando a arquitetura certa para o problema certo, e desenvolvendo sistemas que continuam fáceis de manter depois que a equipe original já seguiu para outros projetos.</p>
       <p>Assim como uma coruja enxerga no escuro e identifica padrões que passam despercebidos, buscamos os riscos e gargalos de um sistema antes que eles se tornem problemas caros.</p>
-    </div>
-    <div class="stat-panel">
-      <div class="stat-row">
-        <span class="stat-num">120+</span>
-        <span class="stat-label">sistemas projetados e entregues</span>
-      </div>
-      <div class="stat-row">
-        <span class="stat-num">98%</span>
-        <span class="stat-label">dos projetos seguem em produção sem reescrita</span>
-      </div>
-      <div class="stat-row">
-        <span class="stat-num">24/7</span>
-        <span class="stat-label">monitoramento em contratos de sustentação</span>
-      </div>
     </div>
   </div>
 </section>
