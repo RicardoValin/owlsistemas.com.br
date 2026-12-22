@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="{{pt-BR||en||es}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{{<title>OWL Sistemas — Arquitetura e Desenvolvimento de Software</title>||<title>OWL Sistemas — Software Architecture and Development</title>||<title>OWL Sistemas — Arquitectura y Desarrollo de Software</title>}}
+<meta name="description" content="{{Arquitetura, desenvolvimento, modernização e consultoria de software sob medida, e os jogos infantis da coruja Owlie.||Custom software architecture, development, modernization and consulting, plus the Owlie the owl games for kids.||Arquitectura, desarrollo, modernización y consultoría de software a medida, y los juegos infantiles de la lechuza Owlie.}}">
+{{LINGUAS_HEAD}}
+<link rel="icon" type="image/png" href="{{RAIZ}}owl-icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #08080c;
+    --bg-panel: #0f0f16;
+    --line: rgba(255,140,66,0.16);
+    --line-strong: rgba(255,140,66,0.35);
+    --owl-orange: #ff7a30;
+    --owl-red: #f5401f;
+    --owl-amber: #ffb454;
+    --text: #f2f1ec;
+    --text-dim: #8b8b9a;
+    --text-dimmer: #55555f;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .noise{
+    position:fixed; inset:0;
+    pointer-events:none;
+    opacity:0.03;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index:999;
+  }
+
+  /* ---------- Blueprint grid background ---------- */
+  .blueprint{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 0%, transparent 75%);
+            mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 0%, transparent 75%);
+    opacity:0.5;
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 6vw;
+    background:rgba(8,8,12,0.75);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand img{ height:38px; width:38px; object-fit:contain; }
+  .brand span{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.05rem;
+    letter-spacing:0.04em;
+  }
+  .brand span em{
+    font-style:normal;
+    color:var(--owl-orange);
+  }
+  nav ul{ display:flex; gap:2.2rem; list-style:none; }
+  nav a{
+    font-size:0.85rem;
+    color:var(--text-dim);
+    font-weight:500;
+    letter-spacing:0.02em;
+    transition:color 0.2s ease;
+  }
+  nav a:hover{ color:var(--owl-orange); }
+  .linguas{ display:flex; align-items:center; gap:0.9rem; padding-left:1.4rem; border-left:1px solid var(--line-strong); }
+  .linguas a[aria-current]{ color:var(--owl-orange); }
+  .nav-toggle{
+    display:none;
+    background:transparent;
+    border:1px solid var(--line-strong);
+    border-radius:4px;
+    color:var(--text);
+    font-size:1.2rem;
+    line-height:1;
+    width:44px; height:44px;
+    cursor:pointer;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:8vh 6vw 6vh;
+    z-index:1;
+  }
+
+  .hero-eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--owl-amber);
+    margin-bottom:2rem;
+    opacity:0;
+    animation: fadeUp 0.8s ease forwards 0.1s;
+  }
+
+  .hero img.logo{
+    width:210px;
+    height:auto;
+    object-fit:contain;
+    margin-bottom:1.6rem;
+    filter: drop-shadow(0 0 40px rgba(255,90,30,0.35));
+    opacity:0;
+    animation: fadeUp 0.9s ease forwards 0.25s;
+  }
+
+  .hero h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(2.4rem, 6vw, 4.6rem);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    max-width:16ch;
+    opacity:0;
+    animation: fadeUp 0.9s ease forwards 0.4s;
+  }
+
+  .hero h1 .accent{
+    background: linear-gradient(100deg, var(--owl-amber), var(--owl-orange) 45%, var(--owl-red));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .hero p.lead{
+    margin-top:1.6rem;
+    max-width:46ch;
+    color:var(--text-dim);
+    font-size:1.08rem;
+    opacity:0;
+    animation: fadeUp 0.9s ease forwards 0.55s;
+  }
+
+  .hero .cta-row{
+    margin-top:2.6rem;
+    display:flex;
+    gap:1rem;
+    flex-wrap:wrap;
+    justify-content:center;
+    opacity:0;
+    animation: fadeUp 0.9s ease forwards 0.7s;
+  }
+
+  .btn{
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:0.92rem;
+    padding:0.85rem 1.8rem;
+    border-radius:3px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .btn-primary{
+    background: linear-gradient(100deg, var(--owl-orange), var(--owl-red));
+    color:#0a0a0a;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 30px rgba(245,64,31,0.35); }
+  .btn-ghost{
+    border-color:var(--line-strong);
+    color:var(--text);
+    background:transparent;
+  }
+  .btn-ghost:hover{ border-color:var(--owl-orange); color:var(--owl-orange); }
+
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(18px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  /* ---------- Signature: scanning owl-eye divider ---------- */
+  .scanline-divider{
+    position:relative;
+    height:120px;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .scanline-divider::before{
+    content:'';
+    position:absolute;
+    left:0; right:0; top:50%;
+    height:1px;
+    background: linear-gradient(90deg, transparent, var(--line-strong) 20%, var(--line-strong) 80%, transparent);
+  }
+  .eye-node{
+    position:relative;
+    width:14px; height:14px;
+    border-radius:50%;
+    background: radial-gradient(circle, var(--owl-amber), var(--owl-orange) 60%, transparent 100%);
+    box-shadow:0 0 24px 6px rgba(255,140,66,0.5);
+    animation: blink 4.5s ease-in-out infinite;
+  }
+  @keyframes blink{
+    0%, 40%, 100%{ transform:scaleY(1); opacity:1; }
+    45%{ transform:scaleY(0.1); opacity:0.6; }
+    50%{ transform:scaleY(1); opacity:1; }
+  }
+
+  /* ---------- Section shell ---------- */
+  section{
+    position:relative;
+    z-index:1;
+    padding:7rem 6vw;
+    max-width:1180px;
+    margin:0 auto;
+  }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--owl-orange);
+    margin-bottom:0.9rem;
+  }
+
+  h2{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(1.8rem, 3.4vw, 2.6rem);
+    max-width:22ch;
+    margin-bottom:1.4rem;
+  }
+
+  .section-lead{
+    color:var(--text-dim);
+    max-width:60ch;
+    font-size:1.02rem;
+  }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    margin-top:3rem;
+    max-width:70ch;
+  }
+  .about-copy p{
+    color:var(--text-dim);
+    margin-bottom:1.2rem;
+    font-size:0.98rem;
+  }
+  .about-copy p strong{ color:var(--text); font-weight:600; }
+
+  /* ---------- Services ---------- */
+  .service-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    margin-top:3rem;
+    border:1px solid var(--line);
+    background:var(--line);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .service-card{
+    background:var(--bg-panel);
+    padding:2.4rem;
+    transition:background 0.25s ease;
+  }
+  .service-card:hover{ background:#141420; }
+  .service-tag{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    color:var(--text-dimmer);
+    letter-spacing:0.1em;
+    margin-bottom:1rem;
+  }
+  .service-card h3{
+    font-family:var(--font-display);
+    font-size:1.28rem;
+    font-weight:600;
+    margin-bottom:0.7rem;
+    color:var(--text);
+  }
+  .service-card p{
+    color:var(--text-dim);
+    font-size:0.94rem;
+  }
+
+  /* ---------- Games ---------- */
+  .game-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+    gap:1rem;
+    margin-top:3rem;
+  }
+  .game-card{
+    display:flex;
+    align-items:center;
+    gap:1.2rem;
+    padding:1.4rem;
+    border:1px solid var(--line);
+    background:var(--bg-panel);
+    border-radius:8px;
+    transition:border-color 0.2s ease, background 0.2s ease;
+  }
+  .game-card:hover{ border-color:var(--owl-orange); background:#141420; }
+  .game-card img{ width:88px; height:88px; border-radius:18px; flex:none; }
+  .game-card h3{ font-family:var(--font-display); font-size:1.12rem; font-weight:600; }
+  .game-all{ margin-top:2.4rem; }
+  .game-all .btn{ display:inline-block; }
+  .game-card p{ color:var(--text-dim); font-size:0.92rem; }
+  .game-card span{ display:block; margin-top:0.4rem; color:var(--owl-orange); font-size:0.85rem; font-weight:600; }
+
+  /* ---------- Process ---------- */
+  .process-list{
+    margin-top:3rem;
+    border-top:1px solid var(--line);
+  }
+  .process-item{
+    display:grid;
+    grid-template-columns: 90px 1fr 1.4fr;
+    gap:2rem;
+    padding:2rem 0;
+    border-bottom:1px solid var(--line);
+    align-items:start;
+  }
+  .process-phase{
+    font-family:var(--font-mono);
+    color:var(--owl-amber);
+    font-size:0.85rem;
+  }
+  .process-item h3{
+    font-family:var(--font-display);
+    font-size:1.15rem;
+    font-weight:600;
+  }
+  .process-item p{
+    color:var(--text-dim);
+    font-size:0.94rem;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-panel{
+    margin-top:3rem;
+    border:1px solid var(--line);
+    background:var(--bg-panel);
+    border-radius:8px;
+    padding:3rem;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:3rem;
+  }
+  .contact-info dl{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:0.6rem 1.2rem;
+    font-size:0.94rem;
+  }
+  .contact-info dt{
+    font-family:var(--font-mono);
+    color:var(--text-dimmer);
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    padding-top:0.15rem;
+  }
+  .contact-info dd{ color:var(--text); }
+  .contact-info dd a:hover{ color:var(--owl-orange); }
+
+  form{ display:flex; flex-direction:column; gap:1rem; }
+  form input, form textarea{
+    background:#0a0a10;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:0.85rem 1rem;
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:0.92rem;
+  }
+  form input:focus, form textarea:focus{
+    outline:none;
+    border-color:var(--owl-orange);
+  }
+  form textarea{ resize:vertical; min-height:90px; }
+  form button{ align-self:flex-start; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:2.4rem 6vw;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:1rem;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--text-dimmer);
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px){
+    .nav-toggle{ display:block; }
+    nav ul{
+      display:none;
+      position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; gap:0;
+      background:var(--bg-panel);
+      border-bottom:1px solid var(--line);
+    }
+    nav.open ul{ display:flex; }
+    nav a{ display:block; padding:1rem 6vw; font-size:1rem; }
+    section{ scroll-margin-top:60px; }
+    .game-grid{ grid-template-columns:1fr; }
+    .linguas{ gap:0; padding:0 calc(6vw - 1rem); border-left:0; border-top:1px solid var(--line); }
+    .linguas a{ padding:1rem; }
+    .service-grid{ grid-template-columns:1fr; }
+    .process-item{ grid-template-columns:1fr; gap:0.4rem; }
+    .contact-panel{ grid-template-columns:1fr; padding:2rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  ::selection{ background:var(--owl-orange); color:#0a0a0a; }
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+<div class="blueprint"></div>
+
+<header>
+  <div class="brand">
+    <img src="{{RAIZ}}owl-icone.png" alt="" width="38" height="38">
+    <span>OWL <em>SISTEMAS</em></span>
+  </div>
+  <nav id="menu">
+    <button class="nav-toggle" type="button" aria-label="{{Abrir menu||Open menu||Abrir menú}}" aria-expanded="false" aria-controls="menu-links">&#9776;</button>
+    <ul id="menu-links">
+      <li><a href="#sobre">{{Sobre||About||Nosotros}}</a></li>
+      <li><a href="#servicos">{{Serviços||Services||Servicios}}</a></li>
+      <li><a href="#processo">{{Processo||Process||Proceso}}</a></li>
+      <li><a href="#jogos">{{Jogos||Games||Juegos}}</a></li>
+      <li><a href="#contato">{{Contato||Contact||Contacto}}</a></li>
+      {{SELETOR}}
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="topo">
+  <div class="hero-eyebrow">{{arquitetura &amp; engenharia de software||software architecture &amp; engineering||arquitectura e ingeniería de software}}</div>
+  <img class="logo" src="{{RAIZ}}owl-logo.png" alt="{{Logo OWL Sistemas||OWL Sistemas logo||Logo de OWL Sistemas}}">
+  <h1>{{Enxergamos o sistema inteiro <span class="accent">antes da primeira linha de código</span>.||We see the whole system <span class="accent">before the first line of code</span>.||Vemos el sistema completo <span class="accent">antes de la primera línea de código</span>.}}</h1>
+  <p class="lead">{{A OWL Sistemas projeta e constrói software sob medida, com a mesma disciplina de quem desenha uma planta antes de erguer uma estrutura.||OWL Sistemas designs and builds custom software with the discipline of someone who draws the blueprint before raising the structure.||OWL Sistemas diseña y construye software a medida, con la misma disciplina de quien dibuja un plano antes de levantar una estructura.}}</p>
+  <div class="cta-row">
+    <a href="#contato" class="btn btn-primary">{{Falar com a equipe||Talk to our team||Hablar con el equipo}}</a>
+    <a href="#servicos" class="btn btn-ghost">{{Ver serviços||See services||Ver servicios}}</a>
+  </div>
+</section>
+
+<div class="scanline-divider"><div class="eye-node"></div></div>
+
+<section id="sobre">
+  <div class="eyebrow">{{sobre a owl||about owl||sobre owl}}</div>
+  <h2>{{Arquitetura como ofício, não como etapa do projeto||Architecture as a craft, not a project phase||La arquitectura como oficio, no como etapa del proyecto}}</h2>
+  <div class="about-grid">
+    <div class="about-copy">
+      <p>{{A <strong>OWL Sistemas</strong> nasceu da ideia de que todo software bem construído começa com uma boa planta. Antes de escrever código, mapeamos como as peças do sistema vão se encaixar, crescer e se manter saudáveis com o tempo.||<strong>OWL Sistemas</strong> was born from the idea that all well-built software starts with a good blueprint. Before writing code, we map how the parts of the system will fit together, grow and stay healthy over time.||<strong>OWL Sistemas</strong> nació de la idea de que todo software bien construido empieza con un buen plano. Antes de escribir código, definimos cómo las piezas del sistema van a encajar, crecer y mantenerse sanas con el tiempo.}}</p>
+      <p>{{Trabalhamos como uma extensão técnica do seu time: entendendo o negócio, desenhando a arquitetura certa para o problema certo, e desenvolvendo sistemas que continuam fáceis de manter depois que a equipe original já seguiu para outros projetos.||We work as a technical extension of your team: understanding the business, designing the right architecture for the right problem, and building systems that stay easy to maintain long after the original team has moved on to other projects.||Trabajamos como una extensión técnica de tu equipo: entendemos el negocio, diseñamos la arquitectura correcta para el problema correcto y desarrollamos sistemas que siguen siendo fáciles de mantener cuando el equipo original ya pasó a otros proyectos.}}</p>
+      <p>{{Assim como uma coruja enxerga no escuro e identifica padrões que passam despercebidos, buscamos os riscos e gargalos de um sistema antes que eles se tornem problemas caros.||Just as an owl sees in the dark and spots patterns others miss, we look for the risks and bottlenecks in a system before they become expensive problems.||Así como una lechuza ve en la oscuridad y descubre patrones que pasan inadvertidos, buscamos los riesgos y cuellos de botella de un sistema antes de que se conviertan en problemas caros.}}</p>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="eyebrow">{{o que fazemos||what we do||qué hacemos}}</div>
+  <h2>{{Da planta baixa ao sistema em produção||From blueprint to system in production||Del plano al sistema en producción}}</h2>
+  <p class="section-lead">{{Cada serviço pode ser contratado isoladamente ou como parte de um processo completo, do desenho da arquitetura até a operação do sistema.||Each service can be hired on its own or as part of a complete process, from architecture design to running the system.||Cada servicio se puede contratar por separado o como parte de un proceso completo, desde el diseño de la arquitectura hasta la operación del sistema.}}</p>
+  <div class="service-grid">
+    <div class="service-card">
+      <div class="service-tag">{{01 · fundação||01 · foundation||01 · cimientos}}</div>
+      <h3>{{Arquitetura de Software||Software Architecture||Arquitectura de Software}}</h3>
+      <p>{{Desenho de arquiteturas escaláveis, definição de padrões, integrações e decisões técnicas documentadas para orientar todo o ciclo de vida do sistema.||Scalable architecture design, with documented standards, integrations and technical decisions to guide the entire life of the system.||Diseño de arquitecturas escalables, con estándares, integraciones y decisiones técnicas documentadas para orientar todo el ciclo de vida del sistema.}}</p>
+    </div>
+    <div class="service-card">
+      <div class="service-tag">{{02 · construção||02 · construction||02 · construcción}}</div>
+      <h3>{{Desenvolvimento de Sistemas||Systems Development||Desarrollo de Sistemas}}</h3>
+      <p>{{Times dedicados para construir aplicações web, APIs e sistemas internos sob medida, com código revisado e testado em cada etapa.||Dedicated teams to build custom web applications, APIs and internal systems, with code reviewed and tested at every step.||Equipos dedicados para construir aplicaciones web, APIs y sistemas internos a medida, con código revisado y probado en cada etapa.}}</p>
+    </div>
+    <div class="service-card">
+      <div class="service-tag">{{03 · renovação||03 · renovation||03 · renovación}}</div>
+      <h3>{{Modernização de Legado||Legacy Modernization||Modernización de Sistemas Heredados}}</h3>
+      <p>{{Migração de sistemas antigos para arquiteturas atuais, sem interromper a operação do negócio durante a transição.||Moving older systems to current architectures without interrupting the business during the transition.||Migración de sistemas antiguos a arquitecturas actuales, sin interrumpir la operación del negocio durante la transición.}}</p>
+    </div>
+    <div class="service-card">
+      <div class="service-tag">{{04 · orientação||04 · guidance||04 · orientación}}</div>
+      <h3>{{Consultoria Técnica||Technical Consulting||Consultoría Técnica}}</h3>
+      <p>{{Diagnóstico de sistemas existentes, revisão de arquitetura e recomendações práticas para times internos de tecnologia.||Assessment of existing systems, architecture review and practical recommendations for in-house technology teams.||Diagnóstico de sistemas existentes, revisión de arquitectura y recomendaciones prácticas para equipos internos de tecnología.}}</p>
+    </div>
+  </div>
+</section>
+
+<section id="processo">
+  <div class="eyebrow">{{como trabalhamos||how we work||cómo trabajamos}}</div>
+  <h2>{{Um processo pensado como planta de engenharia||A process designed like an engineering blueprint||Un proceso pensado como un plano de ingeniería}}</h2>
+  <div class="process-list">
+    <div class="process-item">
+      <div class="process-phase">{{FASE 01||PHASE 01||FASE 01}}</div>
+      {{<h3>Levantamento</h3>||<h3>Discovery</h3>||<h3>Relevamiento</h3>}}
+      <p>{{Entendemos o negócio, os usuários e as restrições técnicas antes de propor qualquer solução.||We understand the business, the users and the technical constraints before proposing any solution.||Entendemos el negocio, los usuarios y las restricciones técnicas antes de proponer cualquier solución.}}</p>
+    </div>
+    <div class="process-item">
+      <div class="process-phase">{{FASE 02||PHASE 02||FASE 02}}</div>
+      <h3>{{Desenho da arquitetura||Architecture design||Diseño de la arquitectura}}</h3>
+      <p>{{Definimos a estrutura do sistema, os componentes e como eles se comunicam, com decisões registradas e justificadas.||We define the structure of the system, its components and how they communicate, with every decision recorded and explained.||Definimos la estructura del sistema, los componentes y cómo se comunican, con decisiones registradas y justificadas.}}</p>
+    </div>
+    <div class="process-item">
+      <div class="process-phase">{{FASE 03||PHASE 03||FASE 03}}</div>
+      {{<h3>Desenvolvimento</h3>||<h3>Development</h3>||<h3>Desarrollo</h3>}}
+      <p>{{Construção iterativa, com entregas frequentes e validação constante junto ao cliente.||Iterative construction, with frequent deliveries and constant validation with the client.||Construcción iterativa, con entregas frecuentes y validación constante junto al cliente.}}</p>
+    </div>
+    <div class="process-item">
+      <div class="process-phase">{{FASE 04||PHASE 04||FASE 04}}</div>
+      {{<h3>Sustentação</h3>||<h3>Support</h3>||<h3>Soporte</h3>}}
+      <p>{{Acompanhamento contínuo do sistema em produção, com monitoramento e evolução planejada.||Ongoing care for the system in production, with monitoring and planned improvements.||Acompañamiento continuo del sistema en producción, con monitoreo y evolución planificada.}}</p>
+    </div>
+  </div>
+</section>
+
+<section id="jogos">
+  <div class="eyebrow">{{nossos jogos||our games||nuestros juegos}}</div>
+  <h2>{{Os jogos da coruja Owlie||The Owlie the owl games||Los juegos de la lechuza Owlie}}</h2>
+  <p class="section-lead">{{Jogos infantis para Android, gratuitos e com anúncios, em português, inglês e espanhol.||Kids games for Android, free with ads, in English, Portuguese and Spanish.||Juegos infantiles para Android, gratuitos y con anuncios, en español, inglés y portugués.}}</p>
+  <div class="game-grid">
+    <a class="game-card" href="games/owlies-toy-box/">
+      <img src="{{RAIZ}}games/owliestoybox.png" alt="" width="88" height="88" loading="lazy">
+      <div>
+        <h3>Owlie's Toy Box</h3>
+        <p>{{Brinquedos relaxantes||Fidget toys &amp; relax||Juguetes relajantes}}</p>
+        <span>{{Conhecer o jogo||See the game||Conocer el juego}}</span>
+      </div>
+    </a>
+    <a class="game-card" href="games/owlies-kitchen/">
+      <img src="{{RAIZ}}games/owlieskitchen.png" alt="" width="88" height="88" loading="lazy">
+      <div>
+        <h3>Owlie's Kitchen</h3>
+        <p>{{Receitas divertidas||Fun cooking recipes||Recetas divertidas}}</p>
+        <span>{{Conhecer o jogo||See the game||Conocer el juego}}</span>
+      </div>
+    </a>
+    <a class="game-card" href="games/owlies-coloring/">
+      <img src="{{RAIZ}}games/owliescoloring.png" alt="" width="88" height="88" loading="lazy">
+      <div>
+        <h3>Owlie's Coloring</h3>
+        <p>{{Desenhos para colorir||Coloring pages||Dibujos para colorear}}</p>
+        <span>{{Conhecer o jogo||See the game||Conocer el juego}}</span>
+      </div>
+    </a>
+    <a class="game-card" href="games/owlies-slime-lab/">
+      <img src="{{RAIZ}}games/owliesslimelab.png" alt="" width="88" height="88" loading="lazy">
+      <div>
+        <h3>Owlie's Slime Lab</h3>
+        <p>{{Faça o seu slime||Make your own slime||Haz tu propio slime}}</p>
+        <span>{{Conhecer o jogo||See the game||Conocer el juego}}</span>
+      </div>
+    </a>
+    <a class="game-card" href="games/owlies-phone/">
+      <img src="{{RAIZ}}games/owliesphone.png" alt="" width="88" height="88" loading="lazy">
+      <div>
+        <h3>Owlie's Phone</h3>
+        <p>{{Celular de brinquedo||Learning toy phone||Teléfono de juguete}}</p>
+        <span>{{Conhecer o jogo||See the game||Conocer el juego}}</span>
+      </div>
+    </a>
+  </div>
+  <p class="game-all"><a href="games/" class="btn btn-ghost">{{Ver todos os jogos||See all games||Ver todos los juegos}}</a></p>
+</section>
+
+<section id="contato">
+  <div class="eyebrow">{{vamos conversar||let’s talk||conversemos}}</div>
+  {{<h2>Conte um pouco sobre o seu projeto</h2>||<h2>Tell us about your project</h2>||<h2>Cuéntanos sobre tu proyecto</h2>}}
+  <p class="section-lead">{{Respondemos em até um dia útil com os próximos passos.||We reply within one business day with the next steps.||Respondemos en un día hábil con los próximos pasos.}}</p>
+  <div class="contact-panel">
+    <div class="contact-info">
+      <dl>
+        {{<dt>E-mail</dt>||<dt>Email</dt>||<dt>Correo</dt>}}
+        <dd><a href="mailto:contato@owlsistemas.com.br">contato@owlsistemas.com.br</a></dd>
+        <dt>WhatsApp</dt>
+        <dd><a href="https://wa.me/5511953861838" target="_blank" rel="noopener"{{>(11) 95386-1838<||>+55 11 95386-1838<||>+55 11 95386-1838<}}/a></dd>
+        {{<dt>Atendimento</dt>||<dt>Hours</dt>||<dt>Horario</dt>}}
+        <dd>{{Segunda a sexta, 9h às 18h||Monday to Friday, 9 am to 6 pm (Brasília time)||Lunes a viernes, de 9 a 18 h (hora de Brasilia)}}</dd>
+        {{<dt>Localização</dt>||<dt>Location</dt>||<dt>Ubicación</dt>}}
+        <dd>{{Atendimento remoto para todo o Brasil||Remote service throughout Brazil||Atención remota para todo Brasil}}</dd>
+      </dl>
+    </div>
+    <form id="form-contato">
+      <input type="text" name="nome" placeholder="{{Seu nome||Your name||Tu nombre}}" aria-label="{{Seu nome||Your name||Tu nombre}}" autocomplete="name" required>
+      <input type="email" name="email" placeholder="{{Seu e-mail||Your email||Tu correo}}" aria-label="{{Seu e-mail||Your email||Tu correo}}" autocomplete="email" required>
+      <textarea name="mensagem" {{placeholder="Conte um pouco sobre o seu projeto"||placeholder="Tell us about your project"||placeholder="Cuéntanos sobre tu proyecto"}} {{aria-label="Mensagem"||aria-label="Message"||aria-label="Mensaje"}} required></textarea>
+      <button type="submit" class="btn btn-primary">{{Enviar pelo WhatsApp||Send via WhatsApp||Enviar por WhatsApp}}</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 OWL Sistemas. {{Todos os direitos reservados.||All rights reserved.||Todos los derechos reservados.}}</span>
+  <span>{{Arquitetura &amp; Desenvolvimento de Software||Software Architecture &amp; Development||Arquitectura y Desarrollo de Software}}</span>
+</footer>
+
+<script>
+  // Formulário: abre o WhatsApp com a mensagem pronta
+  document.getElementById('form-contato').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = this.elements;
+    var texto = {{'Olá, sou '||'Hello, I am '||'Hola, soy '}} + f.nome.value + ' (' + f.email.value + '). ' + f.mensagem.value;
+    window.open('https://wa.me/5511953861838?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+  });
+
+  // Menu do celular
+  var menu = document.getElementById('menu');
+  var botao = menu.querySelector('.nav-toggle');
+  function abrirMenu(aberto) {
+    menu.classList.toggle('open', aberto);
+    botao.setAttribute('aria-expanded', aberto);
+    botao.setAttribute('aria-label', aberto ? '{{Fechar menu||Close menu||Cerrar menú}}' : '{{Abrir menu||Open menu||Abrir menú}}');
+  }
+  botao.addEventListener('click', function () { abrirMenu(!menu.classList.contains('open')); });
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { abrirMenu(false); });
+  });
+</script>
+
+<script src="{{RAIZ}}lingua.js"></script>
+</body>
+</html>

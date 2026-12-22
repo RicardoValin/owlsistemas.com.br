@@ -1,9 +1,28 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OWL Sistemas — Arquitetura e Desenvolvimento de Software</title>
+<title>OWL Sistemas — Software Architecture and Development</title>
+<meta name="description" content="Custom software architecture, development, modernization and consulting, plus the Owlie the owl games for kids.">
+<link rel="canonical" href="https://owlsistemas.com.br/">
+<link rel="alternate" hreflang="en" href="https://owlsistemas.com.br/">
+<link rel="alternate" hreflang="pt-BR" href="https://owlsistemas.com.br/pt/">
+<link rel="alternate" hreflang="es" href="https://owlsistemas.com.br/es/">
+<link rel="alternate" hreflang="x-default" href="https://owlsistemas.com.br/">
+<script>
+  // Língua: a escolhida no menu; senão a do navegador; senão inglês
+  (function () {
+    var l;
+    try { l = localStorage.getItem('lingua'); } catch (erro) {}
+    if (!l) {
+      var n = navigator.languages || [navigator.language || ''];
+      for (var i = 0; i < n.length && !l; i++) if (/^(pt|es|en)\b/i.test(n[i])) l = n[i].slice(0, 2).toLowerCase();
+    }
+    var p = { pt: 'pt/', es: 'es/' }[l];
+    if (p) location.replace(p + location.search + location.hash);
+  })();
+</script>
 <link rel="icon" type="image/png" href="owl-icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,6 +110,8 @@
     transition:color 0.2s ease;
   }
   nav a:hover{ color:var(--owl-orange); }
+  .linguas{ display:flex; align-items:center; gap:0.9rem; padding-left:1.4rem; border-left:1px solid var(--line-strong); }
+  .linguas a[aria-current]{ color:var(--owl-orange); }
   .nav-toggle{
     display:none;
     background:transparent;
@@ -331,6 +352,8 @@
   .game-card:hover{ border-color:var(--owl-orange); background:#141420; }
   .game-card img{ width:88px; height:88px; border-radius:18px; flex:none; }
   .game-card h3{ font-family:var(--font-display); font-size:1.12rem; font-weight:600; }
+  .game-all{ margin-top:2.4rem; }
+  .game-all .btn{ display:inline-block; }
   .game-card p{ color:var(--text-dim); font-size:0.92rem; }
   .game-card span{ display:block; margin-top:0.4rem; color:var(--owl-orange); font-size:0.85rem; font-weight:600; }
 
@@ -437,6 +460,8 @@
     nav a{ display:block; padding:1rem 6vw; font-size:1rem; }
     section{ scroll-margin-top:60px; }
     .game-grid{ grid-template-columns:1fr; }
+    .linguas{ gap:0; padding:0 calc(6vw - 1rem); border-left:0; border-top:1px solid var(--line); }
+    .linguas a{ padding:1rem; }
     .service-grid{ grid-template-columns:1fr; }
     .process-item{ grid-template-columns:1fr; gap:0.4rem; }
     .contact-panel{ grid-template-columns:1fr; padding:2rem; }
@@ -460,174 +485,176 @@
     <span>OWL <em>SISTEMAS</em></span>
   </div>
   <nav id="menu">
-    <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-links">&#9776;</button>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-links">&#9776;</button>
     <ul id="menu-links">
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#servicos">Serviços</a></li>
-      <li><a href="#processo">Processo</a></li>
-      <li><a href="#jogos">Jogos</a></li>
-      <li><a href="#contato">Contato</a></li>
+      <li><a href="#sobre">About</a></li>
+      <li><a href="#servicos">Services</a></li>
+      <li><a href="#processo">Process</a></li>
+      <li><a href="#jogos">Games</a></li>
+      <li><a href="#contato">Contact</a></li>
+      <li class="linguas"><a href="./" lang="en" hreflang="en" data-lingua="en" aria-label="English" aria-current="true">EN</a><a href="pt/" lang="pt-BR" hreflang="pt-BR" data-lingua="pt" aria-label="Português">PT</a><a href="es/" lang="es" hreflang="es" data-lingua="es" aria-label="Español">ES</a></li>
     </ul>
   </nav>
 </header>
 
 <section class="hero" id="topo">
-  <div class="hero-eyebrow">arquitetura &amp; engenharia de software</div>
-  <img class="logo" src="owl-logo.png" alt="Logo OWL Sistemas">
-  <h1>Enxergamos o sistema inteiro <span class="accent">antes da primeira linha de código</span>.</h1>
-  <p class="lead">A OWL Sistemas projeta e constrói software sob medida, com a mesma disciplina de quem desenha uma planta antes de erguer uma estrutura.</p>
+  <div class="hero-eyebrow">software architecture &amp; engineering</div>
+  <img class="logo" src="owl-logo.png" alt="OWL Sistemas logo">
+  <h1>We see the whole system <span class="accent">before the first line of code</span>.</h1>
+  <p class="lead">OWL Sistemas designs and builds custom software with the discipline of someone who draws the blueprint before raising the structure.</p>
   <div class="cta-row">
-    <a href="#contato" class="btn btn-primary">Falar com a equipe</a>
-    <a href="#servicos" class="btn btn-ghost">Ver serviços</a>
+    <a href="#contato" class="btn btn-primary">Talk to our team</a>
+    <a href="#servicos" class="btn btn-ghost">See services</a>
   </div>
 </section>
 
 <div class="scanline-divider"><div class="eye-node"></div></div>
 
 <section id="sobre">
-  <div class="eyebrow">sobre a owl</div>
-  <h2>Arquitetura como ofício, não como etapa do projeto</h2>
+  <div class="eyebrow">about owl</div>
+  <h2>Architecture as a craft, not a project phase</h2>
   <div class="about-grid">
     <div class="about-copy">
-      <p>A <strong>OWL Sistemas</strong> nasceu da ideia de que todo software bem construído começa com uma boa planta. Antes de escrever código, mapeamos como as peças do sistema vão se encaixar, crescer e se manter saudáveis com o tempo.</p>
-      <p>Trabalhamos como uma extensão técnica do seu time: entendendo o negócio, desenhando a arquitetura certa para o problema certo, e desenvolvendo sistemas que continuam fáceis de manter depois que a equipe original já seguiu para outros projetos.</p>
-      <p>Assim como uma coruja enxerga no escuro e identifica padrões que passam despercebidos, buscamos os riscos e gargalos de um sistema antes que eles se tornem problemas caros.</p>
+      <p><strong>OWL Sistemas</strong> was born from the idea that all well-built software starts with a good blueprint. Before writing code, we map how the parts of the system will fit together, grow and stay healthy over time.</p>
+      <p>We work as a technical extension of your team: understanding the business, designing the right architecture for the right problem, and building systems that stay easy to maintain long after the original team has moved on to other projects.</p>
+      <p>Just as an owl sees in the dark and spots patterns others miss, we look for the risks and bottlenecks in a system before they become expensive problems.</p>
     </div>
   </div>
 </section>
 
 <section id="servicos">
-  <div class="eyebrow">o que fazemos</div>
-  <h2>Da planta baixa ao sistema em produção</h2>
-  <p class="section-lead">Cada serviço pode ser contratado isoladamente ou como parte de um processo completo, do desenho da arquitetura até a operação do sistema.</p>
+  <div class="eyebrow">what we do</div>
+  <h2>From blueprint to system in production</h2>
+  <p class="section-lead">Each service can be hired on its own or as part of a complete process, from architecture design to running the system.</p>
   <div class="service-grid">
     <div class="service-card">
-      <div class="service-tag">01 · fundação</div>
-      <h3>Arquitetura de Software</h3>
-      <p>Desenho de arquiteturas escaláveis, definição de padrões, integrações e decisões técnicas documentadas para orientar todo o ciclo de vida do sistema.</p>
+      <div class="service-tag">01 · foundation</div>
+      <h3>Software Architecture</h3>
+      <p>Scalable architecture design, with documented standards, integrations and technical decisions to guide the entire life of the system.</p>
     </div>
     <div class="service-card">
-      <div class="service-tag">02 · construção</div>
-      <h3>Desenvolvimento de Sistemas</h3>
-      <p>Times dedicados para construir aplicações web, APIs e sistemas internos sob medida, com código revisado e testado em cada etapa.</p>
+      <div class="service-tag">02 · construction</div>
+      <h3>Systems Development</h3>
+      <p>Dedicated teams to build custom web applications, APIs and internal systems, with code reviewed and tested at every step.</p>
     </div>
     <div class="service-card">
-      <div class="service-tag">03 · renovação</div>
-      <h3>Modernização de Legado</h3>
-      <p>Migração de sistemas antigos para arquiteturas atuais, sem interromper a operação do negócio durante a transição.</p>
+      <div class="service-tag">03 · renovation</div>
+      <h3>Legacy Modernization</h3>
+      <p>Moving older systems to current architectures without interrupting the business during the transition.</p>
     </div>
     <div class="service-card">
-      <div class="service-tag">04 · orientação</div>
-      <h3>Consultoria Técnica</h3>
-      <p>Diagnóstico de sistemas existentes, revisão de arquitetura e recomendações práticas para times internos de tecnologia.</p>
+      <div class="service-tag">04 · guidance</div>
+      <h3>Technical Consulting</h3>
+      <p>Assessment of existing systems, architecture review and practical recommendations for in-house technology teams.</p>
     </div>
   </div>
 </section>
 
 <section id="processo">
-  <div class="eyebrow">como trabalhamos</div>
-  <h2>Um processo pensado como planta de engenharia</h2>
+  <div class="eyebrow">how we work</div>
+  <h2>A process designed like an engineering blueprint</h2>
   <div class="process-list">
     <div class="process-item">
-      <div class="process-phase">FASE 01</div>
-      <h3>Levantamento</h3>
-      <p>Entendemos o negócio, os usuários e as restrições técnicas antes de propor qualquer solução.</p>
+      <div class="process-phase">PHASE 01</div>
+      <h3>Discovery</h3>
+      <p>We understand the business, the users and the technical constraints before proposing any solution.</p>
     </div>
     <div class="process-item">
-      <div class="process-phase">FASE 02</div>
-      <h3>Desenho da arquitetura</h3>
-      <p>Definimos a estrutura do sistema, os componentes e como eles se comunicam, com decisões registradas e justificadas.</p>
+      <div class="process-phase">PHASE 02</div>
+      <h3>Architecture design</h3>
+      <p>We define the structure of the system, its components and how they communicate, with every decision recorded and explained.</p>
     </div>
     <div class="process-item">
-      <div class="process-phase">FASE 03</div>
-      <h3>Desenvolvimento</h3>
-      <p>Construção iterativa, com entregas frequentes e validação constante junto ao cliente.</p>
+      <div class="process-phase">PHASE 03</div>
+      <h3>Development</h3>
+      <p>Iterative construction, with frequent deliveries and constant validation with the client.</p>
     </div>
     <div class="process-item">
-      <div class="process-phase">FASE 04</div>
-      <h3>Sustentação</h3>
-      <p>Acompanhamento contínuo do sistema em produção, com monitoramento e evolução planejada.</p>
+      <div class="process-phase">PHASE 04</div>
+      <h3>Support</h3>
+      <p>Ongoing care for the system in production, with monitoring and planned improvements.</p>
     </div>
   </div>
 </section>
 
 <section id="jogos">
-  <div class="eyebrow">nossos jogos</div>
-  <h2>Os jogos da coruja Owlie</h2>
-  <p class="section-lead">Jogos infantis para Android, gratuitos e com anúncios, em português, inglês e espanhol.</p>
+  <div class="eyebrow">our games</div>
+  <h2>The Owlie the owl games</h2>
+  <p class="section-lead">Kids games for Android, free with ads, in English, Portuguese and Spanish.</p>
   <div class="game-grid">
-    <a class="game-card" href="https://play.google.com/store/apps/details?id=com.owlgames.owliestoybox" target="_blank" rel="noopener">
-      <img src="jogos/owliestoybox.png" alt="" width="88" height="88" loading="lazy">
+    <a class="game-card" href="games/owlies-toy-box/">
+      <img src="games/owliestoybox.png" alt="" width="88" height="88" loading="lazy">
       <div>
         <h3>Owlie's Toy Box</h3>
-        <p>Brinquedos relaxantes</p>
-        <span>Ver no Google Play</span>
+        <p>Fidget toys &amp; relax</p>
+        <span>See the game</span>
       </div>
     </a>
-    <a class="game-card" href="https://play.google.com/store/apps/details?id=com.owlgames.owlieskitchen" target="_blank" rel="noopener">
-      <img src="jogos/owlieskitchen.png" alt="" width="88" height="88" loading="lazy">
+    <a class="game-card" href="games/owlies-kitchen/">
+      <img src="games/owlieskitchen.png" alt="" width="88" height="88" loading="lazy">
       <div>
         <h3>Owlie's Kitchen</h3>
-        <p>Receitas divertidas</p>
-        <span>Ver no Google Play</span>
+        <p>Fun cooking recipes</p>
+        <span>See the game</span>
       </div>
     </a>
-    <a class="game-card" href="https://play.google.com/store/apps/details?id=com.owlgames.owliescoloring" target="_blank" rel="noopener">
-      <img src="jogos/owliescoloring.png" alt="" width="88" height="88" loading="lazy">
+    <a class="game-card" href="games/owlies-coloring/">
+      <img src="games/owliescoloring.png" alt="" width="88" height="88" loading="lazy">
       <div>
         <h3>Owlie's Coloring</h3>
-        <p>Desenhos para colorir</p>
-        <span>Ver no Google Play</span>
+        <p>Coloring pages</p>
+        <span>See the game</span>
       </div>
     </a>
-    <a class="game-card" href="https://play.google.com/store/apps/details?id=com.owlgames.owliesslimelab" target="_blank" rel="noopener">
-      <img src="jogos/owliesslimelab.png" alt="" width="88" height="88" loading="lazy">
+    <a class="game-card" href="games/owlies-slime-lab/">
+      <img src="games/owliesslimelab.png" alt="" width="88" height="88" loading="lazy">
       <div>
         <h3>Owlie's Slime Lab</h3>
-        <p>Faça o seu slime</p>
-        <span>Ver no Google Play</span>
+        <p>Make your own slime</p>
+        <span>See the game</span>
       </div>
     </a>
-    <a class="game-card" href="https://play.google.com/store/apps/details?id=com.owlgames.owliesphone" target="_blank" rel="noopener">
-      <img src="jogos/owliesphone.png" alt="" width="88" height="88" loading="lazy">
+    <a class="game-card" href="games/owlies-phone/">
+      <img src="games/owliesphone.png" alt="" width="88" height="88" loading="lazy">
       <div>
         <h3>Owlie's Phone</h3>
-        <p>Celular de brinquedo</p>
-        <span>Ver no Google Play</span>
+        <p>Learning toy phone</p>
+        <span>See the game</span>
       </div>
     </a>
   </div>
+  <p class="game-all"><a href="games/" class="btn btn-ghost">See all games</a></p>
 </section>
 
 <section id="contato">
-  <div class="eyebrow">vamos conversar</div>
-  <h2>Conte um pouco sobre o seu projeto</h2>
-  <p class="section-lead">Respondemos em até um dia útil com os próximos passos.</p>
+  <div class="eyebrow">let’s talk</div>
+  <h2>Tell us about your project</h2>
+  <p class="section-lead">We reply within one business day with the next steps.</p>
   <div class="contact-panel">
     <div class="contact-info">
       <dl>
-        <dt>E-mail</dt>
+        <dt>Email</dt>
         <dd><a href="mailto:contato@owlsistemas.com.br">contato@owlsistemas.com.br</a></dd>
         <dt>WhatsApp</dt>
-        <dd><a href="https://wa.me/5511953861838" target="_blank" rel="noopener">(11) 95386-1838</a></dd>
-        <dt>Atendimento</dt>
-        <dd>Segunda a sexta, 9h às 18h</dd>
-        <dt>Localização</dt>
-        <dd>Atendimento remoto para todo o Brasil</dd>
+        <dd><a href="https://wa.me/5511953861838" target="_blank" rel="noopener">+55 11 95386-1838</a></dd>
+        <dt>Hours</dt>
+        <dd>Monday to Friday, 9 am to 6 pm (Brasília time)</dd>
+        <dt>Location</dt>
+        <dd>Remote service throughout Brazil</dd>
       </dl>
     </div>
     <form id="form-contato">
-      <input type="text" name="nome" placeholder="Seu nome" aria-label="Seu nome" autocomplete="name" required>
-      <input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" autocomplete="email" required>
-      <textarea name="mensagem" placeholder="Conte um pouco sobre o seu projeto" aria-label="Mensagem" required></textarea>
-      <button type="submit" class="btn btn-primary">Enviar pelo WhatsApp</button>
+      <input type="text" name="nome" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+      <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+      <textarea name="mensagem" placeholder="Tell us about your project" aria-label="Message" required></textarea>
+      <button type="submit" class="btn btn-primary">Send via WhatsApp</button>
     </form>
   </div>
 </section>
 
 <footer>
-  <span>© 2026 OWL Sistemas. Todos os direitos reservados.</span>
-  <span>Arquitetura &amp; Desenvolvimento de Software</span>
+  <span>© 2026 OWL Sistemas. All rights reserved.</span>
+  <span>Software Architecture &amp; Development</span>
 </footer>
 
 <script>
@@ -635,7 +662,7 @@
   document.getElementById('form-contato').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var f = this.elements;
-    var texto = 'Olá, sou ' + f.nome.value + ' (' + f.email.value + '). ' + f.mensagem.value;
+    var texto = 'Hello, I am ' + f.nome.value + ' (' + f.email.value + '). ' + f.mensagem.value;
     window.open('https://wa.me/5511953861838?text=' + encodeURIComponent(texto), '_blank', 'noopener');
   });
 
@@ -645,7 +672,7 @@
   function abrirMenu(aberto) {
     menu.classList.toggle('open', aberto);
     botao.setAttribute('aria-expanded', aberto);
-    botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+    botao.setAttribute('aria-label', aberto ? 'Close menu' : 'Open menu');
   }
   botao.addEventListener('click', function () { abrirMenu(!menu.classList.contains('open')); });
   menu.querySelectorAll('a').forEach(function (a) {
@@ -653,5 +680,6 @@
   });
 </script>
 
+<script src="lingua.js"></script>
 </body>
 </html>
