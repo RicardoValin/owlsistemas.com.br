@@ -247,9 +247,9 @@ def indice(l):
   </article>
 '''
     p.grava(moldura(p, p.t('Jogos da Owlie para crianças | OWL Sistemas', 'Owlie games for kids | OWL Sistemas', 'Juegos de Owlie para niños | OWL Sistemas'),
-        p.t('Jogos infantis gratuitos para Android com a coruja Owlie: brinquedos, cozinha, pintura, slime e um celular de brincar.',
-            'Free Android games for kids with Owlie the owl: fidget toys, cooking, coloring, slime and a toy phone.',
-            'Juegos infantiles gratuitos para Android con la lechuza Owlie: juguetes, cocina, dibujos, slime y un teléfono de juguete.'),
+        p.t('Jogos infantis gratuitos para Android com a coruja Owlie: brinquedos, cozinha, pintura, slime, banho nos bichinhos e um celular de brincar.',
+            'Free Android games for kids with Owlie the owl: fidget toys, cooking, coloring, slime, pet care and a toy phone.',
+            'Juegos infantiles gratuitos para Android con la lechuza Owlie: juguetes, cocina, dibujos, slime, baño de mascotas y un teléfono de juguete.'),
         JOGOS[0]['slug'], 'indice', x + '</section>\n'))
 
 

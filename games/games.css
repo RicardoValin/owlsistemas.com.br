@@ -11,6 +11,7 @@ body{
 .tema-coloring{ --fundo:#1b0b46; --painel:#29135f; --texto:#fbf5ff; --suave:#cdbcf0; --linha:#50309c; --cor:#ffd93b; --botao:#ffd93b; --botao-texto:#2a1002; }
 .tema-slimelab{ --fundo:#e2f9f8; --painel:#ffffff; --texto:#27155c; --suave:#574a86; --linha:#b0e3e2; --cor:#a3128a; --botao:#b0179a; --botao-texto:#ffffff; }
 .tema-phone{ --fundo:#e6f5ff; --painel:#ffffff; --texto:#173058; --suave:#45608a; --linha:#bfdff3; --cor:#0a7259; --botao:#0b7d62; --botao-texto:#ffffff; }
+.tema-petspa{ --fundo:#e3f7f4; --painel:#ffffff; --texto:#2c1a63; --suave:#5a4d86; --linha:#b5e2dc; --cor:#b0186f; --botao:#b91c76; --botao-texto:#ffffff; }
 
 a{ color:inherit; }
 img{ display:block; max-width:100%; height:auto; }
